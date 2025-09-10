@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Guess the Word</title>
+  <style>
+    /* General page style */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      text-align: center;
+      height: 100vh;
+      margin: 0;
+      background: linear-gradient(135deg, #a18cd1, #fbc2eb);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      color: #fff;
+    }
+
+    /* Container */
+    .container {
+      background: rgba(0, 0, 0, 0.25);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+    }
+
+    /* Heading */
+    h2 {
+      font-size: 28px;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.4);
+    }
+
+    /* Input and button */
+    .input-area {
+      margin-bottom: 20px;
+    }
+
+    input {
+      padding: 10px 15px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      margin-right: 10px;
+      outline: none;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(90deg, #2575fc, #6a11cb);
+      color: white;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+    }
+
+    /* Result text */
+    .result {
+      font-size: 32px;
+      font-weight: bold;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.5);
+      min-height: 40px;
+    }
+
+    /* Floating emojis */
+    .floating {
+      position: absolute;
+      font-size: 30px;
+      animation: float 10s linear infinite;
+      opacity: 0.9;
+    }
+
+    @keyframes float {
+      from { transform: translateY(100vh) rotate(0deg); }
+      to   { transform: translateY(-120vh) rotate(360deg); }
+    }
+
+    /* Entry animations */
+    .fade-in {
+      animation: fadeIn 1.2s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2 class="fade-in">Guess word: "________" Chale?</h2>
+    <div class="input-area fade-in">
+      <input type="text" id="guessInput" placeholder="Type your guess" />
+      <button onclick="checkGuess()">Submit</button>
+    </div>
+    <div id="result" class="result fade-in"></div>
+  </div>
+
+  <script>
+    const correctWord = "Mess";
+
+    function checkGuess() {
+      const userGuess = document.getElementById("guessInput").value.trim();
+      const result = document.getElementById("result");
+
+      if (userGuess.toLowerCase() === correctWord.toLowerCase()) {
+        alert("🎉 Congratulations! 🎉");
+        result.innerHTML = "CHALOOOO 🏃‍♂️🏃‍♂️";
+
+        // floating emojis + word
+        for (let i = 0; i < 20; i++) {
+          const span = document.createElement("span");
+          span.className = "floating";
+          span.style.left = Math.random() * 100 + "vw";
+          span.style.animationDuration = (4 + Math.random() * 6) + "s";
+          span.style.fontSize = (20 + Math.random() * 25) + "px"; // random size
+          span.textContent = Math.random() > 0.5 ? "🏃‍♂️" : "CHALOOO";
+          document.body.appendChild(span);
+        }
+      } else {
+        result.innerHTML = "❌ Wrong";
+      }
+    }
+  </script>
+</body>
+</html>
